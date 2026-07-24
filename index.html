@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTech - Asistente Virtual</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #0f0f1a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+.header {
+    background: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid #e94560;
+    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.2);
+}
+
+.header h1 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.header .subtitulo {
+    color: #a0a0c0;
+    font-size: 13px;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+.header .info {
+    color: #4a9eff;
+    font-size: 12px;
+    margin-top: 6px;
+    background-color: rgba(74, 158, 255, 0.1);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+        /* CHAT */
+        #chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 500px;
+        }
+
+        .mensaje-bot {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .mensaje-bot .burbuja {
+            background-color: #1a1a2e;
+            border-radius: 0 12px 12px 12px;
+            padding: 12px 15px;
+            max-width: 75%;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .mensaje-usuario {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .mensaje-usuario .burbuja {
+            background-color: #0f3460;
+            border-radius: 12px 0 12px 12px;
+            padding: 12px 15px;
+            max-width: 75%;
+            font-size: 14px;
+        }
+
+        .hora {
+            font-size: 11px;
+            color: #444466;
+            margin-top: 4px;
+        }
+
+        .escribiendo {
+            color: #a0a0c0;
+            font-style: italic;
+            font-size: 13px;
+            padding: 8px 15px;
+        }
+
+        /* BOTONES RAPIDOS */
+        .botones-rapidos {
+            display: flex;
+            gap: 8px;
+            padding: 10px 20px;
+            flex-wrap: wrap;
+            background-color: #0f0f1a;
+        }
+
+        .btn-rapido {
+            background-color: #1a1a2e;
+            color: #4a9eff;
+            border: 1px solid #0f3460;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-rapido:hover {
+            background-color: #0f3460;
+            color: #ffffff;
+        }
+
+        /* ENTRADA */
+        .entrada-area {
+            background-color: #1a1a2e;
+            padding: 15px 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            border-top: 1px solid #2d2d4f;
+        }
+
+        #entrada {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 25px;
+            border: none;
+            background-color: #0f0f1a;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        #entrada:focus {
+            outline: 2px solid #e94560;
+        }
+
+        #boton-enviar {
+            background-color: #0f3460;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        #boton-enviar:hover { background-color: #e94560; }
+
+        /* FOOTER BOTONES */
+        .footer-botones {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+            background-color: #1a1a2e;
+            border-top: 1px solid #2d2d4f;
+        }
+
+        .btn-footer {
+            background-color: #0f0f1a;
+            color: #a0a0c0;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-footer:hover { background-color: #e94560; color: white; }
+
+        /* FOOTER INFO */
+        .footer-info {
+            text-align: center;
+            padding: 8px;
+            background-color: #0f0f1a;
+            color: #444466;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🔧 SmartTech</h1>
+        <p class="subtitulo">Celulares  •  TVs  •  Laptops  •  PlayStation</p>
+        <div class="info">📍 Mercado Lampa de Oro, Stand 96 - Santa Anita | 📲 900 215 532</div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chat-box">
+        <div class="mensaje-bot">
+            <span>🤖</span>
+            <div>
+                <div class="burbuja">
+                    ¡Hola! Bienvenido a SmartTech 😊<br>
+                    Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?
+                </div>
+                <div class="hora">Ahora</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTONES RAPIDOS -->
+    <div class="botones-rapidos">
+        <button class="btn-rapido" onclick="preguntaRapida('¿Cuánto cuesta cambiar la pantalla de un Samsung A15?')">📱 Pantalla Samsung</button>
+        <button class="btn-rapido" onclick="preguntaRapida('¿Cuánto cuesta cambiar la batería de un iPhone 13?')">🔋 Batería iPhone</button>
+        <button class="btn-rapido" onclick="preguntaRapida('¿Reparan PlayStation?')">🎮 PlayStation</button>
+        <button class="btn-rapido" onclick="preguntaRapida('¿Cuál es el horario de atención?')">⏰ Horarios</button>
+    </div>
+
+    <!-- ENTRADA -->
+    <div class="entrada-area">
+        <input type="text" id="entrada" placeholder="Escribe tu pregunta..." />
+        <button id="boton-enviar" onclick="enviarMensaje()">Enviar ➤</button>
+    </div>
+
+    <!-- FOOTER BOTONES -->
+     <div class="footer-botones">
+    <button class="btn-footer" onclick="abrirWhatsapp()">📲 WhatsApp</button>
+    <button class="btn-footer" onclick="abrirMaps()">📍 GPS</button>
+    <button class="btn-footer" onclick="mostrarFormulario()">📅 Cita</button>
+    <button class="btn-footer" onclick="limpiarChat()">🗑️ Limpiar</button>
+</div>
+
+     <!-- FORMULARIO CITA -->
+<div id="formulario-cita" style="display:none; background:#1a1a2e; padding:20px; border-top:1px solid #2d2d4f;">
+    <h3 style="color:#e94560; margin-bottom:15px; text-align:center;">📅 Agendar Cita</h3>
+    <input type="text" id="cita-nombre" placeholder="👤 Tu nombre" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:none; background:#0f0f1a; color:white; font-size:14px;">
+    <input type="text" id="cita-telefono" placeholder="📲 Tu teléfono" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:none; background:#0f0f1a; color:white; font-size:14px;">
+    <input type="text" id="cita-equipo" placeholder="📱 Tu equipo (ej: Samsung A15)" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:none; background:#0f0f1a; color:white; font-size:14px;">
+    <input type="text" id="cita-problema" placeholder="🔧 Problema (ej: pantalla rota)" style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:none; background:#0f0f1a; color:white; font-size:14px;">
+    <div style="display:flex; gap:10px;">
+        <button onclick="enviarCita()" style="flex:1; background:#e94560; color:white; padding:12px; border:none; border-radius:8px; font-size:14px; cursor:pointer;">✅ Confirmar cita</button>
+        <button onclick="cerrarFormulario()" style="flex:1; background:#2d2d4f; color:#a0a0c0; padding:12px; border:none; border-radius:8px; font-size:14px; cursor:pointer;">❌ Cancelar</button>
+    </div>
+</div>
+
+    <!-- FOOTER INFO -->
+    <div class="footer-info">
+        Desarrollado por Arthur Omar - Desarrollador Python
+    </div>
+
+    <script>
+        const API_KEY = "TU_API_KEY_AQUI";
+        const historial = [];
+
+        const SYSTEM_PROMPT = `Eres el asistente virtual de SmartTech, 
+un taller tecnico especializado en reparacion de celulares, TVs, 
+laptops y PlayStation en Lima, Peru.
+
+=== PANTALLAS SAMSUNG ===
+- Samsung A15 AMOLED Premium: S/. 170
+- Samsung A15 Incell: S/. 100
+- Samsung A25 AMOLED Premium: S/. 200
+- Samsung A25 Incell: S/. 130
+- Samsung A35 AMOLED Premium: S/. 230
+- Samsung A35 Incell: S/. 150
+- Samsung A54 AMOLED Premium: S/. 280
+- Samsung A54 Incell: S/. 180
+- Samsung A55 AMOLED Premium: S/. 300
+- Samsung A55 Incell: S/. 200
+- Samsung S23 AMOLED Premium: S/. 380
+- Samsung S24 AMOLED Premium: S/. 420
+
+=== PANTALLAS IPHONE ===
+- iPhone 11 Original: S/. 280
+- iPhone 11 Incell: S/. 180
+- iPhone 12 Original: S/. 320
+- iPhone 12 Incell: S/. 200
+- iPhone 13 Original: S/. 380
+- iPhone 13 Incell: S/. 250
+- iPhone 14 Original: S/. 430
+- iPhone 14 Incell: S/. 280
+
+=== PANTALLAS XIAOMI ===
+- Xiaomi Redmi Note 12 AMOLED: S/. 180
+- Xiaomi Redmi Note 12 Incell: S/. 110
+- Xiaomi Redmi Note 13 AMOLED: S/. 200
+- Xiaomi Redmi Note 13 Incell: S/. 130
+
+=== PANTALLAS MOTOROLA ===
+- Motorola G54 Original: S/. 150
+- Motorola G84 Original: S/. 180
+- Motorola Edge 40 Original: S/. 250
+
+=== BATERIAS ===
+- Bateria Samsung A15: S/. 60
+- Bateria Samsung A54: S/. 70
+- Bateria iPhone 11: S/. 80
+- Bateria iPhone 12: S/. 85
+- Bateria iPhone 13: S/. 90
+- Bateria Xiaomi Redmi: S/. 60
+
+=== OTROS SERVICIOS ===
+- Cambio de microfono: S/. 30
+- Cambio de parlante: S/. 25
+- Pin de carga Tipo C: S/. 30
+- Pin de carga Micro USB: S/. 20
+- Mantenimiento general: S/. 30
+- Formateo y actualizacion: S/. 40
+- Diagnostico: GRATIS
+
+=== TELEVISORES ===
+- Diagnostico TV: GRATIS
+- Cambio tiras LED: S/. 80
+- Reparacion fuente alimentacion: S/. 120
+- Mantenimiento TV: S/. 50
+
+=== LAPTOPS ===
+- Diagnostico laptop: GRATIS
+- Cambio pantalla laptop: S/. 150
+- Cambio bateria laptop: S/. 120
+- Instalacion Windows: S/. 50
+- Mantenimiento laptop: S/. 50
+
+=== PLAYSTATION ===
+- Limpieza PS4: S/. 60
+- Limpieza PS5: S/. 80
+- Cambio pasta termica PS4: S/. 60
+- Cambio pasta termica PS5: S/. 80
+- Reparacion mando PS4: S/. 50
+- Reparacion mando PS5: S/. 60
+
+=== PRODUCTOS ===
+- Memoria SD 64GB: S/. 25
+- Memoria USB 32GB: S/. 15
+- Cargador Tipo C: S/. 20
+- Cargador iPhone: S/. 25
+- AirPods genericos: S/. 35
+- Mando PS4 nuevo: S/. 120
+- Mando PS5 nuevo: S/. 180
+
+=== INFORMACION ===
+Direccion: Mercado Lampa de Oro, Piso 1, Stand 96, Santa Anita
+Horario: Lunes a Domingo 2pm a 9pm
+WhatsApp: 900 215 532
+Instagram: @arthur_omar_neymar
+
+Para pantallas Samsung e iPhone siempre ofrece las dos opciones AMOLED/Original e Incell.
+El diagnostico es COMPLETAMENTE GRATIS.
+Responde en español, de forma amable y concisa.
+Al final de cada respuesta incluye:
+📍 Visitanos: Mercado Lampa de Oro, Stand 96 | 📲 WhatsApp: 900 215 532`;
+        document.getElementById("entrada").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") enviarMensaje();
+        });
+
+        function obtenerHora() {
+            const ahora = new Date();
+            return ahora.toLocaleTimeString("es-PE", {hour: "2-digit", minute: "2-digit"});
+        }
+
+        function preguntaRapida(texto) {
+            document.getElementById("entrada").value = texto;
+            enviarMensaje();
+        }
+
+        async function enviarMensaje() {
+            const entrada = document.getElementById("entrada");
+            const chatBox = document.getElementById("chat-box");
+            const pregunta = entrada.value.trim();
+            if (!pregunta) return;
+
+            entrada.value = "";
+            const hora = obtenerHora();
+
+            chatBox.innerHTML += `
+                <div class="mensaje-usuario">
+                    <div>
+                        <div class="burbuja">👤 ${pregunta}</div>
+                        <div class="hora" style="text-align:right">${hora}</div>
+                    </div>
+                </div>`;
+
+            chatBox.innerHTML += `<div class="escribiendo" id="escribiendo">🤖 Escribiendo...</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            historial.push({ role: "user", content: pregunta });
+
+            try {
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-api-key": API_KEY,
+                        "anthropic-version": "2023-06-01",
+                        "anthropic-dangerous-direct-browser-access": "true"
+                    },
+                    body: JSON.stringify({
+                        model: "claude-haiku-4-5-20251001",
+                        max_tokens: 1024,
+                        system: SYSTEM_PROMPT,
+                        messages: historial
+                    })
+                });
+
+                const data = await response.json();
+                const respuesta = data.content && data.content[0]
+                    ? data.content[0].text
+                    : data.error
+                    ? `Error: ${data.error.message}`
+                    : "Sin respuesta";
+
+                document.getElementById("escribiendo").remove();
+                const horaResp = obtenerHora();
+                chatBox.innerHTML += `
+                    <div class="mensaje-bot">
+                        <span>🤖</span>
+                        <div>
+                            <div class="burbuja">${respuesta}</div>
+                            <div class="hora">${horaResp}</div>
+                        </div>
+                    </div>`;
+
+                historial.push({ role: "assistant", content: respuesta });
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+            } catch (error) {
+                document.getElementById("escribiendo").remove();
+                chatBox.innerHTML += `<div class="mensaje-bot"><span>⚠️</span><div><div class="burbuja">Error: ${error.message}</div></div></div>`;
+            }
+        }
+
+        function abrirWhatsapp() {
+            window.open("https://wa.me/51900215532?text=Hola!%20Quiero%20información%20😊");
+        }
+
+        function abrirMaps() {
+            window.open("https://maps.app.goo.gl/uRE9tGqdwtYrKVx49");
+        }
+
+        function limpiarChat() {
+            historial.length = 0;
+            document.getElementById("chat-box").innerHTML = `
+                <div class="mensaje-bot">
+                    <span>🤖</span>
+                    <div>
+                        <div class="burbuja">¡Hola! Chat reiniciado. ¿En qué puedo ayudarte? 😊</div>
+                        <div class="hora">Ahora</div>
+                    </div>
+                </div>`;
+        }
+
+        function mostrarFormulario() {
+    document.getElementById("formulario-cita").style.display = "block";
+}
+
+function cerrarFormulario() {
+    document.getElementById("formulario-cita").style.display = "none";
+}
+
+function enviarCita() {
+    const nombre = document.getElementById("cita-nombre").value.trim();
+    const telefono = document.getElementById("cita-telefono").value.trim();
+    const equipo = document.getElementById("cita-equipo").value.trim();
+    const problema = document.getElementById("cita-problema").value.trim();
+
+    if (!nombre || !telefono || !equipo || !problema) {
+        alert("Por favor completa todos los campos.");
+        return;
+    }
+
+    const mensaje = `Hola! Quiero agendar una cita 📅%0A👤 Nombre: ${nombre}%0A📲 Teléfono: ${telefono}%0A📱 Equipo: ${equipo}%0A🔧 Problema: ${problema}`;
+    window.open(`https://wa.me/51900215532?text=${mensaje}`);
+    cerrarFormulario();
+}
+    </script>
+
+</body>
+</html>
